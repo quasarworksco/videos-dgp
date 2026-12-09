@@ -1,10 +1,10 @@
 # Guion 00: Tu negocio merece una web que venda
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 32 segundos
+- **Duración:** unos 30 segundos
 - **Para quién:** Cualquier dueño de negocio en EE. UU. que todavía no tiene página web
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `ald` (español de México), frase por frase con pausas
+- **Voz:** Piper, voz `claude` (español de México), frase por frase con pausas
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/00-general.mp4`
 

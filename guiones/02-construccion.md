@@ -4,7 +4,7 @@
 - **Duración:** unos 31 segundos
 - **Para quién:** Contratistas, constructoras y remodeladores
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `ald` (español de México), frase por frase con pausas
+- **Voz:** Piper, voz `claude` (español de México), frase por frase con pausas
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/02-construccion.mp4`
 

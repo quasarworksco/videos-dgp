@@ -1,10 +1,10 @@
 # Guion 10: ¿Ya tienes página? Te la revisamos gratis
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 31 segundos
+- **Duración:** unos 29 segundos
 - **Para quién:** Negocios que ya tienen página web pero no les trae clientes
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `ald` (español de México), frase por frase con pausas
+- **Voz:** Piper, voz `claude` (español de México), frase por frase con pausas
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/10-auditoria-gratis.mp4`
 

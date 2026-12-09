@@ -17,8 +17,8 @@ from voz import descargar  # noqa: E402
 RAIZ = Path(__file__).resolve().parent.parent
 GUIONES = json.loads((RAIZ / "src/videos/guiones.json").read_text(encoding="utf-8"))
 DUR_PATH = RAIZ / "src/videos/duraciones.json"
-VOZ, VELOCIDAD = "ald", 1.05
-VERSION_LOCUCION = "2"  # cambia si cambia la forma de locutar, para regenerar todo
+VOZ, VELOCIDAD = "claude", 1.0
+VERSION_LOCUCION = "3"  # cambia si cambia la forma de locutar, para regenerar todo
 
 
 def efectos():
