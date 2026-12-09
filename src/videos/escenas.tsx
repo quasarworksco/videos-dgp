@@ -5,7 +5,8 @@ import { Icono } from "./Iconos";
 import { BotonWhatsApp, formatear, Titular, tramo, useResorte } from "./comun";
 import type { Contador, Item, Numero, PropsEscena } from "./tipos";
 
-const AREA: React.CSSProperties = { position: "absolute", top: 260, left: 80, right: 80, bottom: 240, display: "flex", flexDirection: "column" };
+export const ZONA = { arriba: 330, abajo: 440, izquierda: 80, derecha: 150 };
+const AREA: React.CSSProperties = { position: "absolute", top: ZONA.arriba, left: ZONA.izquierda, right: ZONA.derecha, bottom: ZONA.abajo, display: "flex", flexDirection: "column" };
 
 const ContadorGrande: React.FC<{ c: Contador; color: string; inicio: number; fin: number; size?: number }> = ({ c, color, inicio, fin, size = 260 }) => {
   const frame = useCurrentFrame();
@@ -62,19 +63,19 @@ export const Busqueda: React.FC<PropsEscena> = ({ escena, duracion }) => {
     { t: "Tu negocio", web: false },
   ];
   return (
-    <div style={{ ...AREA, gap: 60 }}>
-      <div style={{ background: COLORES.blanco, borderRadius: 999, border: `3px solid ${COLORES.negro}`, padding: "34px 46px", display: "flex", alignItems: "center", gap: 30, fontSize: 52, fontWeight: 500, color: COLORES.negro }}>
+    <div style={{ ...AREA, gap: 36 }}>
+      <div style={{ background: COLORES.blanco, borderRadius: 999, border: `3px solid ${COLORES.negro}`, padding: "26px 40px", display: "flex", alignItems: "center", gap: 30, fontSize: 52, fontWeight: 500, color: COLORES.negro }}>
         <Icono nombre="Search" size={60} color={COLORES.negro} grosor={2.4} />
         <span>{consulta.slice(0, letras)}<span style={{ opacity: frame % 20 < 10 ? 1 : 0 }}>|</span></span>
       </div>
-      <div style={{ display: "flex", flexDirection: "column", gap: 22 }}>
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
         {filas.map((f, i) => {
           const s = spring({ frame: frame - finEscritura - i * 5, fps: 30, config: { damping: 200 } });
           const tuyo = !f.web;
           return (
-            <div key={i} style={{ transform: `translateY(${(1 - s) * 60}px)`, opacity: s * (tuyo ? 1 - apagar * 0.65 : 1), background: COLORES.blanco, color: COLORES.negro, borderRadius: 28, padding: "30px 36px", display: "flex", justifyContent: "space-between", alignItems: "center", border: `3px solid ${!tuyo && apagar > 0 ? `rgba(20,56,204,${apagar})` : "rgba(10,10,10,0.08)"}` }}>
+            <div key={i} style={{ transform: `translateY(${(1 - s) * 60}px)`, opacity: s * (tuyo ? 1 - apagar * 0.65 : 1), background: COLORES.blanco, color: COLORES.negro, borderRadius: 24, padding: "20px 30px", display: "flex", justifyContent: "space-between", alignItems: "center", border: `3px solid ${!tuyo && apagar > 0 ? `rgba(20,56,204,${apagar})` : "rgba(10,10,10,0.08)"}` }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 44 }}>{f.t}</div>
+                <div style={{ fontWeight: 700, fontSize: 40 }}>{f.t}</div>
                 <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
                   {[0, 1, 2, 3, 4].map((k) => <Icono key={k} nombre="Star" size={26} color={tuyo ? COLORES.gris : COLORES.negro} grosor={2} />)}
                 </div>
@@ -87,7 +88,7 @@ export const Busqueda: React.FC<PropsEscena> = ({ escena, duracion }) => {
         })}
       </div>
       <div style={{ marginTop: "auto" }}>
-        <Titular lineas={escena.texto ?? []} color={p.texto} size={130} retraso={Math.min(finEscritura + 20, duracion * 0.5)} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
+        <Titular lineas={escena.texto ?? []} color={p.texto} size={118} retraso={Math.min(finEscritura + 20, duracion * 0.5)} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
       </div>
     </div>
   );
@@ -103,13 +104,14 @@ export const Telefono: React.FC<PropsEscena> = ({ escena, duracion }) => {
   const scroll = tramo(frame, duracion * 0.45, duracion * 0.85, 0, -260);
   const idioma = Math.floor(frame / 45) % 2 === 0 ? "ES" : "EN";
   const pulso = 1 + Math.sin(frame / 5) * 0.035;
-  const ancho = 640, alto = 1240;
+  const ancho = 640, alto = 1240, escala = 0.66;
   return (
-    <div style={{ ...AREA, alignItems: "center", gap: 40 }}>
+    <div style={{ ...AREA, alignItems: "center", gap: 30 }}>
       <div style={{ alignSelf: "flex-start" }}>
-        <Titular lineas={escena.texto ?? []} color={p.texto} size={140} retraso={4} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
+        <Titular lineas={escena.texto ?? []} color={p.texto} size={130} retraso={4} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
       </div>
-      <div style={{ width: ancho, height: alto, borderRadius: 80, background: COLORES.negro, padding: 18, transform: `translateY(${(1 - entrada) * 700}px) rotate(${(1 - entrada) * 6}deg)`, boxShadow: "0 60px 120px rgba(0,0,0,0.35)", border: "2px solid rgba(255,255,255,0.15)" }}>
+      <div style={{ width: ancho * escala, height: alto * escala }}>
+      <div style={{ width: ancho, height: alto, borderRadius: 80, background: COLORES.negro, padding: 18, transformOrigin: "top left", transform: `scale(${escala}) translateY(${(1 - entrada) * 900}px) rotate(${(1 - entrada) * 6}deg)`, boxShadow: "0 60px 120px rgba(0,0,0,0.35)", border: "2px solid rgba(255,255,255,0.15)" }}>
         <div style={{ width: "100%", height: "100%", borderRadius: 64, overflow: "hidden", background: COLORES.blanco, position: "relative", color: COLORES.negro }}>
           <div style={{ transform: `translateY(${scroll}px)` }}>
             <div style={{ height: 120, display: "flex", alignItems: "flex-end", justifyContent: "space-between", padding: "0 36px 18px", fontWeight: 700, fontSize: 30 }}>
@@ -145,6 +147,7 @@ export const Telefono: React.FC<PropsEscena> = ({ escena, duracion }) => {
           </div>
         </div>
       </div>
+      </div>
     </div>
   );
 };
@@ -157,8 +160,8 @@ export const Lista: React.FC<PropsEscena> = ({ escena, duracion }) => {
   const items = (escena.items ?? []) as Item[];
   const paso = Math.max(10, (duracion * 0.62) / items.length);
   return (
-    <div style={{ ...AREA, gap: 80, justifyContent: "center" }}>
-      <Titular lineas={escena.texto ?? []} color={p.texto} size={160} retraso={2} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
+    <div style={{ ...AREA, gap: 50, justifyContent: "center" }}>
+      <Titular lineas={escena.texto ?? []} color={p.texto} size={140} retraso={2} acento={p.acento} acentoLinea={(escena.texto?.length ?? 1) - 1} />
       <div style={{ display: "flex", flexDirection: "column" }}>
         {items.map((it, i) => {
           const t0 = 14 + i * paso;
@@ -168,10 +171,10 @@ export const Lista: React.FC<PropsEscena> = ({ escena, duracion }) => {
           return (
             <div key={i}>
               <div style={{ height: 2, background: p.linea, transform: `scaleX(${linea})`, transformOrigin: "left" }} />
-              <div style={{ display: "flex", alignItems: "center", gap: 40, padding: "56px 0", opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
+              <div style={{ display: "flex", alignItems: "center", gap: 32, padding: "34px 0", opacity: s, transform: `translateY(${(1 - s) * 40}px)` }}>
                 <span style={{ fontFamily: FUENTES.numero, fontSize: 34, color: p.suave, width: 60 }}>{String(i + 1).padStart(2, "0")}</span>
-                <Icono nombre={it.icono} size={90} color={p.acento} grosor={1.6} />
-                <span style={{ fontSize: 64, fontWeight: 700, flex: 1, lineHeight: 1.1 }}>{it.texto}</span>
+                <Icono nombre={it.icono} size={78} color={p.acento} grosor={1.6} />
+                <span style={{ fontSize: 54, fontWeight: 700, flex: 1, lineHeight: 1.1 }}>{it.texto}</span>
                 {escena.check && (
                   <div style={{ transform: `scale(${marca})`, width: 70, height: 70, borderRadius: 999, background: COLORES.azul, display: "grid", placeItems: "center" }}>
                     <Icono nombre="Check" size={44} color={COLORES.blanco} grosor={3} />
@@ -201,8 +204,8 @@ export const Numeros: React.FC<PropsEscena> = ({ escena, duracion }) => {
         const s = spring({ frame: frame - t0, fps, config: { damping: 200 } });
         const v = interpolate(frame, [t0, t0 + 28], [0, n.valor], { extrapolateLeft: "clamp", extrapolateRight: "clamp", easing: Easing.out(Easing.cubic) });
         return (
-          <div key={i} style={{ opacity: s, transform: `translateY(${(1 - s) * 60}px)`, padding: "36px 0", borderTop: i === 0 ? "none" : `2px solid ${p.linea}` }}>
-            <div style={{ fontFamily: FUENTES.numero, fontSize: 250, lineHeight: 0.95, letterSpacing: -8, color: i === 0 ? p.acento : p.texto }}>
+          <div key={i} style={{ opacity: s, transform: `translateY(${(1 - s) * 60}px)`, padding: "28px 0", borderTop: i === 0 ? "none" : `2px solid ${p.linea}` }}>
+            <div style={{ fontFamily: FUENTES.numero, fontSize: 210, lineHeight: 0.95, letterSpacing: -7, color: i === 0 ? p.acento : p.texto }}>
               {n.prefijo ?? ""}{formatear(v)}{n.sufijo ?? ""}
             </div>
             <div style={{ fontSize: 50, fontWeight: 500, color: p.suave, marginTop: 8 }}>{n.etiqueta}</div>
@@ -223,7 +226,7 @@ export const Foto: React.FC<PropsEscena> = ({ escena, duracion }) => {
       <Img src={staticFile(`fotos/${escena.foto}.jpg`)} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${escala}) translateX(${mueve}px)` }} />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.1) 35%, rgba(10,10,10,0.85) 72%, rgba(10,10,10,0.95) 100%)" }} />
       <div style={{ ...AREA, justifyContent: "flex-end" }}>
-        <Titular lineas={escena.texto ?? []} color={COLORES.blanco} size={170} retraso={6} />
+        <Titular lineas={escena.texto ?? []} color={COLORES.blanco} size={160} retraso={6} />
         {escena.contador && (
           <ContadorGrande c={escena.contador} color={COLORES.blanco} inicio={14} fin={Math.max(24, duracion * 0.8)} size={230} />
         )}
@@ -238,13 +241,13 @@ export const AntesDespues: React.FC<PropsEscena> = ({ escena, duracion }) => {
   const p = paleta(escena.fondo);
   const corte = tramo(frame, 16, duracion * 0.7, 1, 0, Easing.inOut(Easing.cubic));
   const manchas = new Array(26).fill(0).map((_, i) => ({ x: random(`x${i}`) * 100, y: random(`y${i}`) * 100, r: 30 + random(`r${i}`) * 110 }));
-  const W = 920, H = 1020;
+  const W = 850, H = 760;
   const azulejos = (
     <div style={{ position: "absolute", inset: 0, backgroundImage: "linear-gradient(rgba(10,10,10,0.08) 3px, transparent 3px), linear-gradient(90deg, rgba(10,10,10,0.08) 3px, transparent 3px)", backgroundSize: "115px 115px" }} />
   );
   return (
     <div style={{ ...AREA, gap: 50 }}>
-      <Titular lineas={escena.texto ?? []} color={p.texto} size={170} retraso={2} acento={p.acento} acentoLinea={1} />
+      <Titular lineas={escena.texto ?? []} color={p.texto} size={150} retraso={2} acento={p.acento} acentoLinea={1} />
       <div style={{ position: "relative", width: W, height: H, borderRadius: 40, overflow: "hidden", background: COLORES.blanco }}>
         {azulejos}
         {[0, 1, 2].map((k) => (
@@ -283,7 +286,7 @@ export const Preguntas: React.FC<PropsEscena> = ({ escena, duracion }) => {
         return (
           <div key={i} style={{ borderTop: `2px solid ${p.linea}`, padding: "40px 0", opacity: s, transform: `translateX(${(1 - s) * -80}px)` }}>
             <div style={{ fontFamily: FUENTES.numero, fontSize: 40, color: p.acento }}>{String(i + 1).padStart(2, "0")}</div>
-            <div style={{ fontFamily: FUENTES.titular, fontSize: 170, lineHeight: 1 }}>{l}</div>
+            <div style={{ fontFamily: FUENTES.titular, fontSize: 150, lineHeight: 1 }}>{l}</div>
           </div>
         );
       })}
@@ -330,9 +333,9 @@ export const Agenda: React.FC<PropsEscena> = ({ escena, duracion }) => {
   const orden = new Array(30).fill(0).map((_, i) => i).sort((a, b) => random(`o${a}`) - random(`o${b}`));
   const llenas = Math.floor(tramo(frame, 10, duracion * 0.8, 0, 30, (t) => t));
   return (
-    <div style={{ ...AREA, gap: 50 }}>
-      <Titular lineas={escena.texto ?? []} color={p.texto} size={140} retraso={2} />
-      <div style={{ background: COLORES.blanco, borderRadius: 36, padding: 36, color: COLORES.negro }}>
+    <div style={{ ...AREA, gap: 36 }}>
+      <Titular lineas={escena.texto ?? []} color={p.texto} size={120} retraso={2} />
+      <div style={{ background: COLORES.blanco, borderRadius: 36, padding: 28, color: COLORES.negro }}>
         <div style={{ display: "grid", gridTemplateColumns: "110px repeat(5, 1fr)", gap: 12, fontWeight: 700, fontSize: 28 }}>
           <div />
           {dias.map((d) => <div key={d} style={{ textAlign: "center", letterSpacing: 2 }}>{d}</div>)}
@@ -343,7 +346,7 @@ export const Agenda: React.FC<PropsEscena> = ({ escena, duracion }) => {
                 const idx = f * 5 + c;
                 const llena = orden.indexOf(idx) < llenas;
                 return (
-                  <div key={d} style={{ height: 110, borderRadius: 16, background: llena ? COLORES.azul : COLORES.hueso, display: "grid", placeItems: "center" }}>
+                  <div key={d} style={{ height: 82, borderRadius: 14, background: llena ? COLORES.azul : COLORES.hueso, display: "grid", placeItems: "center" }}>
                     {llena && <Icono nombre="Check" size={44} color={COLORES.blanco} grosor={3} />}
                   </div>
                 );
@@ -376,25 +379,28 @@ export const Sello: React.FC<PropsEscena> = ({ escena }) => {
   );
 };
 
-/* 12. Cierre con la marca y el contacto */
+/* 12. Cierre: fondo blanco con el logo vectorial de DGP */
 export const Cierre: React.FC<PropsEscena> = ({ escena }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const marca = spring({ frame: frame - 2, fps, config: { damping: 200 } });
-  const boton = spring({ frame: frame - 16, fps, config: { damping: 11 } });
-  const pulso = 1 + Math.max(0, Math.sin((frame - 30) / 6)) * 0.04;
+  const logo = spring({ frame: frame - 2, fps, config: { damping: 14, mass: 0.8 } });
+  const nombre = spring({ frame: frame - 8, fps, config: { damping: 200 } });
+  const boton = spring({ frame: frame - 18, fps, config: { damping: 11 } });
+  const pulso = 1 + Math.max(0, Math.sin((frame - 32) / 6)) * 0.04;
+  const lineas = escena.texto ?? [];
   return (
-    <div style={{ ...AREA, justifyContent: "center", alignItems: "center", textAlign: "center", gap: 60 }}>
-      <div style={{ opacity: marca, transform: `translateY(${(1 - marca) * 40}px)` }}>
-        <div style={{ fontFamily: FUENTES.numero, fontSize: 230, lineHeight: 0.9, letterSpacing: -6 }}>DGP</div>
-        <div style={{ fontFamily: FUENTES.texto, fontWeight: 700, fontSize: 46, letterSpacing: 22, marginTop: 10 }}>GLOBAL GROUP</div>
+    <div style={{ ...AREA, justifyContent: "center", alignItems: "center", textAlign: "center", gap: 44 }}>
+      <Img src={staticFile("logo/dgp-logo.svg")} style={{ height: 300, transform: `scale(${logo}) translateY(${(1 - logo) * 40}px)` }} />
+      <div style={{ opacity: nombre, transform: `translateY(${(1 - nombre) * 30}px)`, color: COLORES.negro }}>
+        <div style={{ fontFamily: FUENTES.numero, fontSize: 120, lineHeight: 0.9, letterSpacing: -3 }}>DGP</div>
+        <div style={{ fontFamily: FUENTES.texto, fontWeight: 700, fontSize: 34, letterSpacing: 16, marginTop: 10 }}>GLOBAL GROUP</div>
       </div>
-      <div style={{ width: tramo(frame, 8, 30, 0, 600), height: 3, background: COLORES.blanco }} />
-      <Titular lineas={escena.texto ?? []} color={COLORES.blanco} size={170} alinear="center" retraso={8} />
+      <div style={{ width: tramo(frame, 10, 30, 0, 420), height: 3, background: COLORES.azul }} />
+      <Titular lineas={lineas} color={COLORES.negro} size={140} alinear="center" retraso={12} acento={COLORES.azul} acentoLinea={lineas.length - 1} />
       <div style={{ transform: `scale(${boton * pulso})` }}>
-        <BotonWhatsApp texto="+1 (239) 823-1738" size={54} />
+        <BotonWhatsApp texto="+1 (239) 823-1738" size={48} fondo={COLORES.azul} color={COLORES.blanco} />
       </div>
-      <div style={{ fontSize: 44, fontWeight: 700, letterSpacing: 2, opacity: tramo(frame, 24, 36) }}>dgpglobalgroup.com</div>
+      <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: 2, color: COLORES.negro, opacity: tramo(frame, 26, 38) }}>dgpglobalgroup.com</div>
     </div>
   );
 };

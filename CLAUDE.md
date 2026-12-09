@@ -32,7 +32,10 @@ Este repositorio sirve solo para producir videos animados (motion graphics y ani
 - Las escenas están en `src/videos/escenas.tsx`; la marca (colores y fuentes) en `src/videos/marca.ts`.
 - **Marca DGP:** solo azul `#1438cc`, blanco y negro (nada de dorado). Fuentes Bebas Neue, Archivo Black y DM Sans, alojadas en `public/fonts`.
 - **Sin nombres de clientes** en los videos. Fotos: solo CC0 o dominio público, sin caras reconocibles; créditos en `public/fotos/CREDITOS.md`.
-- En la voz, escribe las siglas como se pronuncian (por ejemplo "ele ele ce" para LLC) y los números en letras.
+- **Voz:** `ald` (español de México) a 1.05, generada frase por frase con pausas según la puntuación (`scripts/locucion.py`). Ese archivo también corrige la pronunciación (DGP → "De Ge Pe", WhatsApp → "guasap", Google, LLC…); agrega ahí las palabras nuevas que suenen mal. Escribe los números en letras.
+- **Música:** `public/musica/fondo.wav` es original (la compone `npm run musica`). Suena baja bajo la voz y sube un poco en las pausas.
+- **Logo:** `public/logo/dgp-logo.svg` (vectorizado del logo de dgpglobalgroup.com). El cierre va en fondo blanco con el logo.
+- **Zona segura de TikTok/Historias:** todo el texto debe quedar dentro de `ZONA` en `escenas.tsx` (330 px arriba, 440 abajo, 80 a la izquierda y 150 a la derecha).
 - Para un video nuevo, copia `guiones/PLANTILLA.md` como borrador y luego pásalo al JSON.
 
 ## Cómo trabajar

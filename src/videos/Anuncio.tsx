@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { AbsoluteFill, Audio, interpolate, Sequence, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { linearTiming, TransitionSeries, type TransitionPresentation } from "@remotion/transitions";
 import { slide } from "@remotion/transitions/slide";
 import { wipe } from "@remotion/transitions/wipe";
@@ -47,9 +47,30 @@ const EscenaConMarco: React.FC<{ g: Guion; i: number; duracion: number }> = ({ g
   );
 };
 
+// Música de fondo: baja cuando habla la voz y sube un poco en las pausas y el cierre.
+const VOL_CON_VOZ = 0.13;
+const VOL_SIN_VOZ = 0.26;
+const RAMPA = 10;
+
 export const Anuncio: React.FC<{ id: string }> = ({ id }) => {
+  const { durationInFrames } = useVideoConfig();
   const g = GUIONES.find((x) => x.id === id)!;
   const cuadros = cuadrosEscenas(g);
+  const tramosVoz: [number, number][] = [];
+  let inicio = 0;
+  cuadros.forEach((c, i) => {
+    const a = inicio + inicioVoz(i);
+    tramosVoz.push([a, a + Math.ceil((DUR[g.id]?.[i] ?? 3) * FPS)]);
+    inicio += c - TRANSICION;
+  });
+  const volumenMusica = (f: number) => {
+    // 1 = hay voz (o está por empezar/terminar dentro de la rampa), 0 = silencio
+    const cerca = Math.max(0, ...tramosVoz.map(([a, b]) => (f < a ? 1 - (a - f) / RAMPA : f > b ? 1 - (f - b) / RAMPA : 1)));
+    const base = VOL_SIN_VOZ + (VOL_CON_VOZ - VOL_SIN_VOZ) * Math.min(1, cerca);
+    const entrada = interpolate(f, [0, 15], [0, 1], { extrapolateRight: "clamp" });
+    const salida = interpolate(f, [durationInFrames - 30, durationInFrames - 1], [1, 0], { extrapolateLeft: "clamp" });
+    return base * entrada * salida;
+  };
   let acumulado = 0;
   const transiciones: number[] = [];
   cuadros.slice(0, -1).forEach((c) => {
@@ -73,9 +94,10 @@ export const Anuncio: React.FC<{ id: string }> = ({ id }) => {
           </React.Fragment>
         ))}
       </TransitionSeries>
+      <Audio src={staticFile("musica/fondo.wav")} volume={volumenMusica} />
       {transiciones.map((t, i) => (
         <Sequence key={i} from={Math.max(0, t - 4)} durationInFrames={20} layout="none">
-          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.35} />
+          <Audio src={staticFile("sfx/whoosh.wav")} volume={0.22} />
         </Sequence>
       ))}
     </AbsoluteFill>

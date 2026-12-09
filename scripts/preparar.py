@@ -10,10 +10,15 @@ Uso: npm run preparar            (todos)
 import hashlib, json, subprocess, sys, wave
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from locucion import locutar  # noqa: E402
+from voz import descargar  # noqa: E402
+
 RAIZ = Path(__file__).resolve().parent.parent
 GUIONES = json.loads((RAIZ / "src/videos/guiones.json").read_text(encoding="utf-8"))
 DUR_PATH = RAIZ / "src/videos/duraciones.json"
-VOZ, VELOCIDAD = "claude", 1.1
+VOZ, VELOCIDAD = "ald", 1.05
+VERSION_LOCUCION = "2"  # cambia si cambia la forma de locutar, para regenerar todo
 
 
 def efectos():
@@ -40,16 +45,16 @@ def escribir_md(g, segs):
           f"- **Duración:** unos {round(total)} segundos",
           f"- **Para quién:** {g['publico']}",
           "- **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)",
-          f"- **Voz:** Piper, voz `{VOZ}` (español de México), velocidad {VELOCIDAD}",
+          f"- **Voz:** Piper, voz `{VOZ}` (español de México), frase por frase con pausas",
           "- **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com",
           f"- **Video:** `out/{g['id']}.mp4`", "",
-          "## Voz en off", " ".join(e["voz"] for e in g["escenas"]).replace("ele ele ce", "LLC"), "",
+          "## Voz en off", " ".join(e["voz"] for e in g["escenas"]), "",
           "## Escenas", "", "| # | Tipo | Fondo | Texto en pantalla | Voz |", "|---|---|---|---|---|"]
     for i, e in enumerate(g["escenas"], 1):
         texto = " ".join(e.get("texto", [])) or e.get("consulta", "")
         if e.get("items"):
             texto += " · " + " · ".join(str(it.get("texto") or f"{it.get('prefijo','')}{it.get('valor')}{it.get('sufijo','')} {it.get('etiqueta','')}") for it in e["items"])
-        md.append(f"| {i} | {e['tipo']} | {e['fondo']} | {texto.strip(' ·')} | {e['voz'].replace('ele ele ce', 'LLC')} |")
+        md.append(f"| {i} | {e['tipo']} | {e['fondo']} | {texto.strip(' ·')} | {e['voz']} |")
     (RAIZ / "guiones" / f"{g['id']}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
 
 
@@ -64,10 +69,9 @@ def main():
         segs = []
         for i, e in enumerate(g["escenas"]):
             wav, firma = carpeta / f"{i}.wav", carpeta / f"{i}.txt"
-            clave = hashlib.sha1(f"{VOZ}|{VELOCIDAD}|{e['voz']}".encode()).hexdigest()
+            clave = hashlib.sha1(f"{VOZ}|{VELOCIDAD}|{VERSION_LOCUCION}|{e['voz']}".encode()).hexdigest()
             if not wav.exists() or not firma.exists() or firma.read_text() != clave:
-                subprocess.run([sys.executable, str(RAIZ / "scripts/voz.py"), "--voz", VOZ, "--velocidad", str(VELOCIDAD),
-                                "--texto", e["voz"], "--salida", str(wav)], check=True, capture_output=True)
+                locutar(e["voz"], descargar(VOZ), wav, round(1 / VELOCIDAD, 3))
                 firma.write_text(clave)
             segs.append(round(duracion(wav), 3))
         dur[g["id"]] = segs

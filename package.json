@@ -38,7 +38,8 @@
     "voz:instalar": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
     "voz": ".venv/bin/python scripts/voz.py",
     "preparar": ".venv/bin/python scripts/preparar.py",
-    "videos": "node scripts/render-todos.mjs"
+    "videos": "node scripts/render-todos.mjs",
+    "musica": ".venv/bin/python scripts/musica.py"
   },
   "allowScripts": {
     "esbuild": false

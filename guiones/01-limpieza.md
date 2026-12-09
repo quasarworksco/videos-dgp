@@ -1,10 +1,10 @@
 # Guion 01: Páginas web para compañías de limpieza
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 26 segundos
+- **Duración:** unos 29 segundos
 - **Para quién:** Dueños de compañías de limpieza residencial y comercial
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `claude` (español de México), velocidad 1.1
+- **Voz:** Piper, voz `ald` (español de México), frase por frase con pausas
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/01-limpieza.mp4`
 
@@ -19,4 +19,4 @@ Cuando alguien busca limpieza cerca de mí, contrata al que le da confianza más
 | 2 | antesdespues | negro | ANTES Y DESPUÉS | Tu página tiene que mostrar tus trabajos de antes y después, |
 | 3 | lista | azul | LO QUE TU PÁGINA NECESITA · Tus zonas de servicio · Tus reseñas · Cotización por WhatsApp en un clic | tus zonas de servicio, tus reseñas, y un botón para pedir cotización por WhatsApp en un clic. |
 | 4 | telefono | blanco | LISTA EN 24–48 H | Lista en veinticuatro a cuarenta y ocho horas, en español e inglés. |
-| 5 | cierre | azul | COTIZACIÓN GRATIS | Pide tu cotización gratis a DGP Global Group. |
+| 5 | cierre | blanco | COTIZACIÓN GRATIS | Pide tu cotización gratis a DGP Global Group. |

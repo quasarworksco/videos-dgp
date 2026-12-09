@@ -38,9 +38,9 @@ export const Titular: React.FC<{
 }> = ({ lineas, color, size = 190, retraso = 0, alinear = "left", acento, acentoLinea }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  // Ajuste automático: Bebas Neue ocupa ~0.43 del tamaño por letra; el área útil mide 920 px.
+  // Ajuste automático: Bebas Neue ocupa ~0.43 del tamaño por letra; el área útil mide 850 px (zona segura de TikTok e Historias).
   const largo = Math.max(1, ...lineas.map((l) => l.length));
-  size = Math.min(size, Math.floor(920 / (largo * 0.43)));
+  size = Math.min(size, Math.floor(850 / (largo * 0.43)));
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: alinear === "center" ? "center" : "flex-start" }}>
       {lineas.map((l, i) => {
@@ -68,11 +68,11 @@ export const Marco: React.FC<{ fondo: Fondo; indice: number; total: number; prog
   const p = paleta(fondo);
   return (
     <AbsoluteFill style={{ pointerEvents: "none" }}>
-      <div style={{ position: "absolute", top: 120, left: 80, right: 80, display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: FUENTES.texto, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: p.suave }}>
+      <div style={{ position: "absolute", top: 236, left: 80, right: 150, display: "flex", justifyContent: "space-between", alignItems: "center", fontFamily: FUENTES.texto, fontWeight: 700, fontSize: 30, letterSpacing: 6, color: p.suave }}>
         <span>DGP GLOBAL GROUP</span>
         <span>{String(indice + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
       </div>
-      <div style={{ position: "absolute", top: 172, left: 80, right: 80, height: 3, background: p.linea }}>
+      <div style={{ position: "absolute", top: 286, left: 80, right: 150, height: 3, background: p.linea }}>
         <div style={{ width: `${progreso * 100}%`, height: "100%", background: p.texto }} />
       </div>
     </AbsoluteFill>

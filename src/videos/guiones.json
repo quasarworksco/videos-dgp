@@ -69,7 +69,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZACIÓN",
      "GRATIS"
@@ -148,7 +148,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZACIÓN",
      "GRATIS"
@@ -231,7 +231,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZACIÓN",
      "GRATIS"
@@ -309,7 +309,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "ESCRÍBENOS"
     ],
@@ -388,11 +388,11 @@
     ],
     "icono": "Clock",
     "girar": true,
-    "voz": "Tu tienda online, vendiendo veinticuatro siete."
+    "voz": "Tu tienda en línea, vendiendo veinticuatro siete."
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZACIÓN",
      "GRATIS"
@@ -415,7 +415,7 @@
      "NOTARIOS"
     ],
     "icono": "Briefcase",
-    "voz": "Contadores, gestores de ele ele ce, agentes de seguros, notarios:"
+    "voz": "Contadores, gestores de LLC, agentes de seguros, notarios:"
    },
    {
     "tipo": "gancho",
@@ -476,7 +476,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZA",
      "GRATIS"
@@ -549,7 +549,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "COTIZACIÓN",
      "GRATIS"
@@ -614,7 +614,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "LISTA EN",
      "24–48 H"
@@ -687,7 +687,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "ESCRÍBENOS"
     ],
@@ -757,7 +757,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "LLENA TU",
      "AGENDA"
@@ -841,7 +841,7 @@
    },
    {
     "tipo": "cierre",
-    "fondo": "azul",
+    "fondo": "blanco",
     "texto": [
      "AUDITORÍA",
      "GRATIS"

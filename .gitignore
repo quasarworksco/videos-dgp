@@ -11,3 +11,4 @@ out
 voces
 public/audio/guiones/
 public/audio/*/
+__pycache__/
