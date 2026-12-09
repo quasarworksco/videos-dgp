@@ -1,10 +1,10 @@
 # Guion 04: Tu tienda online vendiendo 24/7
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 34 segundos
+- **Duración:** unos 29 segundos
 - **Para quién:** Tiendas, marcas y emprendedores que venden productos
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `claude` (español de México), frase por frase con pausas
+- **Voz:** edge, voz `jorge` (español de México)
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/04-tiendas-online.mp4`
 

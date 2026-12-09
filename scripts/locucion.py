@@ -68,3 +68,25 @@ def locutar(texto: str, modelo: Path, salida: Path, escala: float = 1.0):
                     "acompressor=threshold=-20dB:ratio=2.5:attack=8:release=120,loudnorm=I=-16:TP=-1.5:LRA=7",
                     "-ar", "44100", str(salida)], check=True)
     crudo.unlink()
+
+
+def locutar_edge(texto: str, salida: Path, voz: str = "jorge", velocidad: str = "+5%"):
+    """Voz neural de Microsoft (Jorge/Dalia). Ya pronuncia bien y hace sus propias pausas."""
+    from voz_edge import hablar
+    with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as t:
+        crudo = Path(t.name)
+    for intento in range(4):
+        try:
+            hablar(texto, str(crudo), voz, velocidad)
+            break
+        except Exception:
+            if intento == 3:
+                raise
+    salida.parent.mkdir(parents=True, exist_ok=True)
+    # Quita el silencio del principio y del final, y nivela a -16 LUFS sin cambiar el timbre.
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(crudo), "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7",
+                    "-ar", "44100", "-ac", "1", str(salida)], check=True)
+    crudo.unlink()

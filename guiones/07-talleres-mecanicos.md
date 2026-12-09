@@ -1,10 +1,10 @@
 # Guion 07: Páginas web para talleres mecánicos
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 31 segundos
+- **Duración:** unos 27 segundos
 - **Para quién:** Talleres mecánicos y servicio automotriz móvil
 - **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
-- **Voz:** Piper, voz `claude` (español de México), frase por frase con pausas
+- **Voz:** edge, voz `jorge` (español de México)
 - **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
 - **Video:** `out/07-talleres-mecanicos.mp4`
 

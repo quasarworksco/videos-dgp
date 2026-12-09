@@ -1,5 +1,5 @@
 """Prepara los videos a partir de src/videos/guiones.json:
-- genera la voz de cada escena con Piper (public/audio/<id>/<n>.wav), solo si el texto cambió;
+- genera la voz de cada escena (Microsoft Jorge por defecto, o Piper) (public/audio/<id>/<n>.wav), solo si el texto cambió;
 - mide cuánto dura cada voz y lo guarda en src/videos/duraciones.json;
 - escribe el guion legible en guiones/<id>.md;
 - crea los efectos de sonido (public/sfx) si faltan.
@@ -11,14 +11,15 @@ import hashlib, json, subprocess, sys, wave
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from locucion import locutar  # noqa: E402
+from locucion import locutar, locutar_edge  # noqa: E402
 from voz import descargar  # noqa: E402
 
 RAIZ = Path(__file__).resolve().parent.parent
 GUIONES = json.loads((RAIZ / "src/videos/guiones.json").read_text(encoding="utf-8"))
 DUR_PATH = RAIZ / "src/videos/duraciones.json"
-VOZ, VELOCIDAD = "claude", 1.0
-VERSION_LOCUCION = "3"  # cambia si cambia la forma de locutar, para regenerar todo
+# Motor de voz: "edge" (Microsoft Jorge/Dalia, la más natural) o "piper" (sin internet).
+MOTOR, VOZ, VELOCIDAD = "edge", "jorge", "+5%"
+VERSION_LOCUCION = "4"  # cambia si cambia la forma de locutar, para regenerar todo
 
 
 def efectos():
@@ -45,7 +46,7 @@ def escribir_md(g, segs):
           f"- **Duración:** unos {round(total)} segundos",
           f"- **Para quién:** {g['publico']}",
           "- **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)",
-          f"- **Voz:** Piper, voz `{VOZ}` (español de México), frase por frase con pausas",
+          f"- **Voz:** {MOTOR}, voz `{VOZ}` (español de México)",
           "- **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com",
           f"- **Video:** `out/{g['id']}.mp4`", "",
           "## Voz en off", " ".join(e["voz"] for e in g["escenas"]), "",
@@ -71,7 +72,10 @@ def main():
             wav, firma = carpeta / f"{i}.wav", carpeta / f"{i}.txt"
             clave = hashlib.sha1(f"{VOZ}|{VELOCIDAD}|{VERSION_LOCUCION}|{e['voz']}".encode()).hexdigest()
             if not wav.exists() or not firma.exists() or firma.read_text() != clave:
-                locutar(e["voz"], descargar(VOZ), wav, round(1 / VELOCIDAD, 3))
+                if MOTOR == "edge":
+                    locutar_edge(e["voz"], wav, VOZ, VELOCIDAD)
+                else:
+                    locutar(e["voz"], descargar(VOZ), wav, round(1 / VELOCIDAD, 3))
                 firma.write_text(clave)
             segs.append(round(duracion(wav), 3))
         dur[g["id"]] = segs
