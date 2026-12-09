@@ -32,7 +32,9 @@
     "upgrade": "remotion upgrade",
     "lint": "eslint src && tsc",
     "prueba": "remotion render Prueba out/prueba.mp4",
-    "render": "remotion render"
+    "render": "remotion render",
+    "voz:instalar": "python3 -m venv .venv && .venv/bin/pip install -r requirements.txt",
+    "voz": ".venv/bin/python scripts/voz.py"
   },
   "allowScripts": {
     "esbuild": false

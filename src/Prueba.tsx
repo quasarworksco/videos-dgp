@@ -1,6 +1,9 @@
 import { Film } from "lucide-react";
 import {
   AbsoluteFill,
+  Audio,
+  Sequence,
+  staticFile,
   Easing,
   interpolate,
   spring,
@@ -39,6 +42,9 @@ export const Prueba: React.FC<{ titulo: string }> = ({ titulo }) => {
         opacity: salida,
       }}
     >
+      <Sequence from={10}>
+        <Audio src={staticFile("audio/prueba-voz.wav")} />
+      </Sequence>
       <div
         style={{
           transform: `scale(${icono}) rotate(${(1 - icono) * -45}deg)`,
