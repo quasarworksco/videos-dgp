@@ -1,0 +1,20 @@
+{
+  "enabledPlugins": {
+    "animation-skills@claude-animation-skills": true,
+    "claude-video-vision@claude-video-vision": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-animation-skills": {
+      "source": {
+        "source": "github",
+        "repo": "artemnovitckii/claude-animation-skills"
+      }
+    },
+    "claude-video-vision": {
+      "source": {
+        "source": "github",
+        "repo": "jordanrendric/claude-video-vision"
+      }
+    }
+  }
+}
