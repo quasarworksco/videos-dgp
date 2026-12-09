@@ -25,8 +25,15 @@ Este repositorio sirve solo para producir videos animados (motion graphics y ani
 - Los modelos se descargan solos en `voces/` (no se suben a git). En Remotion el audio se usa con `<Audio src={staticFile("audio/<nombre>.wav")} />`.
 - ElevenLabs suena más natural pero es de pago para uso comercial; úsalo solo si hay `ELEVENLABS_API_KEY`.
 
-## Guiones
-- Cada video empieza con un guion en `guiones/<nombre>.md`, copiado de `guiones/PLANTILLA.md`.
+## Guiones y videos de DGP (cómo están hechos)
+- **Fuente única:** `src/videos/guiones.json`. Cada video es una lista de escenas (`gancho`, `busqueda`, `telefono`, `lista`, `numeros`, `foto`, `antesdespues`, `preguntas`, `formulario`, `agenda`, `sello`, `cierre`) con su texto en pantalla y su frase de voz (`voz`).
+- `npm run preparar` genera la voz de cada escena con Piper (solo si cambió), mide su duración en `src/videos/duraciones.json` y reescribe los guiones legibles en `guiones/<id>.md`. No edites esos `.md` a mano: edita el JSON.
+- `npm run videos` renderiza todos a `out/<id>.mp4` (o `npm run videos -- 08-restaurantes`). Las composiciones se llaman `v<id>`.
+- Las escenas están en `src/videos/escenas.tsx`; la marca (colores y fuentes) en `src/videos/marca.ts`.
+- **Marca DGP:** solo azul `#1438cc`, blanco y negro (nada de dorado). Fuentes Bebas Neue, Archivo Black y DM Sans, alojadas en `public/fonts`.
+- **Sin nombres de clientes** en los videos. Fotos: solo CC0 o dominio público, sin caras reconocibles; créditos en `public/fotos/CREDITOS.md`.
+- En la voz, escribe las siglas como se pronuncian (por ejemplo "ele ele ce" para LLC) y los números en letras.
+- Para un video nuevo, copia `guiones/PLANTILLA.md` como borrador y luego pásalo al JSON.
 
 ## Cómo trabajar
 - Antes de entregar un video, revisa sus fotogramas (con `claude-video-vision` o extrayendo cuadros con FFmpeg) y corrige lo que se vea mal.

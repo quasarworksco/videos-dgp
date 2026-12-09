@@ -1,28 +1,22 @@
 # Guion 07: Páginas web para talleres mecánicos
 
 - **Formato:** vertical 1080×1920 (Reels, TikTok, Shorts), 30 fps
-- **Duración:** unos 29 segundos (voz de 26 s + 3 s de cierre)
+- **Duración:** unos 29 segundos
 - **Para quién:** Talleres mecánicos y servicio automotriz móvil
-- **Estilo:** motion graphics con la marca DGP (azul #1438cc, negro, dorado #d4af37; Archivo Black y Bebas Neue), mockups de celular y fotos reales
+- **Estilo:** motion graphics con la marca DGP (azul #1438cc, blanco y negro; Bebas Neue, Archivo Black y DM Sans)
 - **Voz:** Piper, voz `claude` (español de México), velocidad 1.1
-- **Llamada a la acción:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
-- **Estado:** borrador para revisar
-
-## Gancho (primeros 2 segundos)
-Cuando el carro falla…
+- **Cierre:** WhatsApp +1 (239) 823-1738 · dgpglobalgroup.com
+- **Video:** `out/07-talleres-mecanicos.mp4`
 
 ## Voz en off
 Cuando el carro falla, la gente busca mecánico cerca de mí, y llama al primero que le da confianza. Quien tiene el carro parado no quiere llenar formularios largos: quiere un botón de WhatsApp. Tu página con frenos, aire acondicionado, diagnóstico, tu ubicación, tus reseñas y presupuesto antes de reparar. Lista en veinticuatro a cuarenta y ocho horas. DGP Global Group. Escríbenos.
 
 ## Escenas
 
-| # | Momento | Lo que se ve | Texto en pantalla |
-|---|---|---|---|
-| 1 | Gancho | Tablero de carro con la luz de “check engine” que parpadea. | CUANDO EL CARRO FALLA… |
-| 2 | Problema | Formulario larguísimo que se tacha y se reemplaza por un botón de WhatsApp. | NADIE QUIERE FORMULARIOS LARGOS |
-| 3 | Solución | Lista de servicios que entra con iconos (frenos, A/C, diagnóstico, electricidad), mapa y estrellas. | SERVICIOS · UBICACIÓN · RESEÑAS · PRESUPUESTO ANTES |
-| 4 | Prueba | Sitios reales de Tecmeca (Arlington, TX) y Casanova Car Care. | PROYECTOS REALES |
-| 5 | Cierre | Logo DGP Global Group sobre azul #1438cc. Botón verde de WhatsApp que late. | ESCRÍBENOS · +1 (239) 823-1738 · dgpglobalgroup.com |
-
-## Música y sonido
-Base electrónica suave con ritmo marcado; un “whoosh” en cada cambio de escena y un “pop” cuando aparece el botón de WhatsApp.
+| # | Tipo | Fondo | Texto en pantalla | Voz |
+|---|---|---|---|---|
+| 1 | gancho | negro | CUANDO EL CARRO FALLA… | Cuando el carro falla, |
+| 2 | busqueda | blanco | LLAMAN AL QUE DA CONFIANZA | la gente busca mecánico cerca de mí, y llama al primero que le da confianza. |
+| 3 | formulario | azul | NADA DE FORMULARIOS LARGOS | Quien tiene el carro parado no quiere llenar formularios largos: quiere un botón de WhatsApp. |
+| 4 | telefono | negro | TU TALLER EN LÍNEA | Tu página con frenos, aire acondicionado, diagnóstico, tu ubicación, tus reseñas y presupuesto antes de reparar. |
+| 5 | cierre | azul | LISTA EN 24–48 H | Lista en veinticuatro a cuarenta y ocho horas. DGP Global Group. Escríbenos. |

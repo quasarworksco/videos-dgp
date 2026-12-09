@@ -1,0 +1,853 @@
+[
+ {
+  "id": "00-general",
+  "titulo": "Tu negocio merece una web que venda",
+  "publico": "Cualquier dueño de negocio en EE. UU. que todavía no tiene página web",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "¿TU NEGOCIO",
+     "NO TIENE",
+     "PÁGINA WEB?"
+    ],
+    "icono": "Globe",
+    "voz": "¿Tu negocio todavía no tiene página web?"
+   },
+   {
+    "tipo": "busqueda",
+    "fondo": "blanco",
+    "consulta": "negocio cerca de mí",
+    "texto": [
+     "TU COMPETENCIA",
+     "YA ESTÁ EN GOOGLE.",
+     "¿Y TÚ?"
+    ],
+    "voz": "Tus clientes te buscan en Google, y encuentran a tu competencia."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "azul",
+    "texto": [
+     "PENSADA PARA",
+     "CELULAR"
+    ],
+    "sitio": {
+     "marca": "Tu Negocio",
+     "titular": "Lo que haces, explicado en una frase",
+     "items": [
+      "Servicios",
+      "Reseñas",
+      "Contacto"
+     ],
+     "icono": "Store"
+    },
+    "voz": "En DGP Global Group te hacemos una página profesional, pensada para celular, en español e inglés, con botón de WhatsApp para que te escriban al instante."
+   },
+   {
+    "tipo": "numeros",
+    "fondo": "negro",
+    "items": [
+     {
+      "valor": 48,
+      "sufijo": "H",
+      "etiqueta": "tu web publicada"
+     },
+     {
+      "valor": 280,
+      "prefijo": "$",
+      "etiqueta": "pago único, desde"
+     },
+     {
+      "valor": 100,
+      "sufijo": "%",
+      "etiqueta": "español e inglés"
+     }
+    ],
+    "voz": "Lista en veinticuatro a cuarenta y ocho horas, desde doscientos ochenta dólares, pago único."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZACIÓN",
+     "GRATIS"
+    ],
+    "voz": "Escríbenos y recibe tu cotización gratis."
+   }
+  ]
+ },
+ {
+  "id": "01-limpieza",
+  "titulo": "Páginas web para compañías de limpieza",
+  "publico": "Dueños de compañías de limpieza residencial y comercial",
+  "escenas": [
+   {
+    "tipo": "busqueda",
+    "fondo": "blanco",
+    "consulta": "limpieza cerca de mí",
+    "texto": [
+     "CONTRATAN AL QUE",
+     "DA CONFIANZA",
+     "MÁS RÁPIDO"
+    ],
+    "voz": "Cuando alguien busca limpieza cerca de mí, contrata al que le da confianza más rápido."
+   },
+   {
+    "tipo": "antesdespues",
+    "fondo": "negro",
+    "foto": "limpieza",
+    "texto": [
+     "ANTES Y",
+     "DESPUÉS"
+    ],
+    "voz": "Tu página tiene que mostrar tus trabajos de antes y después,"
+   },
+   {
+    "tipo": "lista",
+    "fondo": "azul",
+    "texto": [
+     "LO QUE TU",
+     "PÁGINA NECESITA"
+    ],
+    "items": [
+     {
+      "icono": "MapPin",
+      "texto": "Tus zonas de servicio"
+     },
+     {
+      "icono": "Star",
+      "texto": "Tus reseñas"
+     },
+     {
+      "icono": "MessageCircle",
+      "texto": "Cotización por WhatsApp en un clic"
+     }
+    ],
+    "voz": "tus zonas de servicio, tus reseñas, y un botón para pedir cotización por WhatsApp en un clic."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "blanco",
+    "texto": [
+     "LISTA EN",
+     "24–48 H"
+    ],
+    "sitio": {
+     "marca": "Limpieza Pro",
+     "titular": "Tu casa impecable, sin complicaciones",
+     "items": [
+      "Residencial",
+      "Comercial",
+      "Limpieza profunda"
+     ],
+     "icono": "Sparkles"
+    },
+    "voz": "Lista en veinticuatro a cuarenta y ocho horas, en español e inglés."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZACIÓN",
+     "GRATIS"
+    ],
+    "voz": "Pide tu cotización gratis a DGP Global Group."
+   }
+  ]
+ },
+ {
+  "id": "02-construccion",
+  "titulo": "Páginas web para construcción y remodelación",
+  "publico": "Contratistas, constructoras y remodeladores",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "UNA REMODELACIÓN",
+     "CUESTA MILES"
+    ],
+    "contador": {
+     "desde": 5000,
+     "hasta": 60000,
+     "prefijo": "$"
+    },
+    "voz": "Una remodelación cuesta miles de dólares.",
+    "icono": "Hammer"
+   },
+   {
+    "tipo": "gancho",
+    "fondo": "blanco",
+    "texto": [
+     "ANTES DE LLAMARTE,",
+     "TE INVESTIGA"
+    ],
+    "icono": "Search",
+    "voz": "Antes de llamarte, tu cliente quiere ver tus obras y saber que eres serio."
+   },
+   {
+    "tipo": "lista",
+    "fondo": "azul",
+    "texto": [
+     "DEMUÉSTRALO",
+     "EN SEGUNDOS"
+    ],
+    "items": [
+     {
+      "icono": "Images",
+      "texto": "Obras terminadas por tipo"
+     },
+     {
+      "icono": "ShieldCheck",
+      "texto": "Licencia y seguro a la vista"
+     },
+     {
+      "icono": "ClipboardList",
+      "texto": "Estimado gratis con fotos"
+     }
+    ],
+    "voz": "Tu página tiene que demostrarlo en segundos: proyectos terminados por tipo, tu licencia y tu seguro a la vista, y un formulario de estimado gratis con fotos."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "negro",
+    "texto": [
+     "EN DÍAS,",
+     "NO EN SEMANAS"
+    ],
+    "sitio": {
+     "marca": "Remodelaciones",
+     "titular": "Cocinas, baños y ampliaciones",
+     "items": [
+      "Proyectos",
+      "Licencia y seguro",
+      "Estimado gratis"
+     ],
+     "icono": "Hammer"
+    },
+    "voz": "En DGP Global Group la hacemos en español e inglés, y lista en días, no en semanas."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZACIÓN",
+     "GRATIS"
+    ],
+    "voz": "Escríbenos y pide tu cotización gratis."
+   }
+  ]
+ },
+ {
+  "id": "03-servicios-del-hogar",
+  "titulo": "Páginas web para servicios del hogar",
+  "publico": "Técnicos de aire acondicionado, plomería, electrodomésticos y similares",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "¿SE DAÑÓ ALGO",
+     "EN CASA?"
+    ],
+    "iconos": [
+     "AirVent",
+     "Refrigerator",
+     "Droplets"
+    ],
+    "temblor": true,
+    "voz": "Se dañó el aire, el refrigerador o la tubería,"
+   },
+   {
+    "tipo": "busqueda",
+    "fondo": "blanco",
+    "consulta": "técnico cerca de mí",
+    "texto": [
+     "LLAMAN AL PRIMERO",
+     "QUE INSPIRA",
+     "CONFIANZA"
+    ],
+    "voz": "y la gente busca en el celular y llama al primero que inspira confianza. ¿Ese eres tú?"
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "azul",
+    "texto": [
+     "LLAMADA EN",
+     "UN TOQUE"
+    ],
+    "sitio": {
+     "marca": "Servicio Técnico",
+     "titular": "Reparamos hoy, en tu casa",
+     "foto": "hogar",
+     "items": [
+      "Solicitar cita",
+      "Zonas de servicio",
+      "Garantía y reseñas"
+     ]
+    },
+    "voz": "Te hacemos una página rápida, con botón de llamada y WhatsApp siempre visible, solicitud de cita, tus zonas de servicio, garantía y reseñas."
+   },
+   {
+    "tipo": "numeros",
+    "fondo": "negro",
+    "items": [
+     {
+      "valor": 48,
+      "sufijo": "H",
+      "etiqueta": "lista y publicada"
+     },
+     {
+      "valor": 280,
+      "prefijo": "$",
+      "etiqueta": "desde, pago único"
+     }
+    ],
+    "voz": "Lista en veinticuatro a cuarenta y ocho horas, desde doscientos ochenta dólares."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "ESCRÍBENOS"
+    ],
+    "voz": "DGP Global Group. Escríbenos por WhatsApp."
+   }
+  ]
+ },
+ {
+  "id": "04-tiendas-online",
+  "titulo": "Tu tienda online vendiendo 24/7",
+  "publico": "Tiendas, marcas y emprendedores que venden productos",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "UN CATÁLOGO BONITO",
+     "NO BASTA"
+    ],
+    "icono": "LoaderCircle",
+    "girar": true,
+    "voz": "Un catálogo bonito no basta."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "blanco",
+    "texto": [
+     "FÁCIL DE",
+     "COMPRAR"
+    ],
+    "sitio": {
+     "marca": "Tu Tienda",
+     "titular": "Nuevos productos cada semana",
+     "items": [
+      "Categorías",
+      "Carrito",
+      "Pedir por WhatsApp"
+     ],
+     "icono": "ShoppingCart"
+    },
+    "voz": "Tu tienda tiene que cargar rápido en el celular, mostrar bien cada producto y hacer que comprar sea fácil."
+   },
+   {
+    "tipo": "lista",
+    "fondo": "azul",
+    "texto": [
+     "TODO LO QUE",
+     "VENDE"
+    ],
+    "items": [
+     {
+      "icono": "LayoutGrid",
+      "texto": "Categorías, fotos y precios claros"
+     },
+     {
+      "icono": "ShoppingCart",
+      "texto": "Carrito o pedido por WhatsApp"
+     },
+     {
+      "icono": "Search",
+      "texto": "Productos listos para Google"
+     },
+     {
+      "icono": "Package",
+      "texto": "Panel de pedidos e inventario"
+     }
+    ],
+    "voz": "Categorías, fotos y precios claros, pedidos por carrito o directo por WhatsApp, y páginas de producto listas para Google. Y si quieres, un panel para controlar pedidos e inventario."
+   },
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "VENDIENDO",
+     "24/7"
+    ],
+    "icono": "Clock",
+    "girar": true,
+    "voz": "Tu tienda online, vendiendo veinticuatro siete."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZACIÓN",
+     "GRATIS"
+    ],
+    "voz": "DGP Global Group. Pide tu cotización gratis."
+   }
+  ]
+ },
+ {
+  "id": "05-servicios-profesionales",
+  "titulo": "Páginas web para servicios profesionales",
+  "publico": "Contadores, gestores de LLC, agentes de seguros, notarios y consultores",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "CONTADORES",
+     "LLC · SEGUROS",
+     "NOTARIOS"
+    ],
+    "icono": "Briefcase",
+    "voz": "Contadores, gestores de ele ele ce, agentes de seguros, notarios:"
+   },
+   {
+    "tipo": "gancho",
+    "fondo": "azul",
+    "texto": [
+     "TE CONFÍAN",
+     "SU DINERO Y",
+     "SUS TRÁMITES"
+    ],
+    "voz": "tus clientes te confían su dinero y sus trámites. Tu página tiene que transmitir esa seriedad desde el primer vistazo.",
+    "icono": "ShieldCheck"
+   },
+   {
+    "tipo": "lista",
+    "fondo": "blanco",
+    "texto": [
+     "SERIEDAD DESDE",
+     "EL PRIMER VISTAZO"
+    ],
+    "items": [
+     {
+      "icono": "BadgeCheck",
+      "texto": "Imagen profesional"
+     },
+     {
+      "icono": "FileText",
+      "texto": "Servicios en palabras simples"
+     },
+     {
+      "icono": "CalendarCheck",
+      "texto": "Citas en línea"
+     },
+     {
+      "icono": "Languages",
+      "texto": "Español e inglés"
+     }
+    ],
+    "voz": "Imagen profesional, cada servicio explicado en palabras simples, citas en línea para la temporada alta, y en español e inglés."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "azul",
+    "texto": [
+     "PROYECTO",
+     "REAL"
+    ],
+    "sitio": {
+     "marca": "Tax & Accounting",
+     "titular": "Impuestos y contabilidad, en tu idioma",
+     "items": [
+      "Impuestos",
+      "Registro de LLC",
+      "Agendar cita"
+     ],
+     "icono": "Briefcase"
+    },
+    "voz": "Como la que hicimos para una firma de impuestos en Texas."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZA",
+     "GRATIS"
+    ],
+    "voz": "DGP Global Group. Escríbenos y cotiza gratis."
+   }
+  ]
+ },
+ {
+  "id": "06-escuelas-y-cursos",
+  "titulo": "Páginas web para escuelas y cursos",
+  "publico": "Escuelas de oficios, academias, cursos de licencia o de maquinaria",
+  "escenas": [
+   {
+    "tipo": "preguntas",
+    "fondo": "negro",
+    "texto": [
+     "¿QUÉ APRENDO?",
+     "¿CUÁNTO CUESTA?",
+     "¿CUÁNDO EMPIEZO?"
+    ],
+    "voz": "Tus futuros alumnos quieren saber tres cosas: qué aprenden, cuánto cuesta y cuándo empiezan."
+   },
+   {
+    "tipo": "gancho",
+    "fondo": "blanco",
+    "texto": [
+     "RESPONDE",
+     "E INSCRIBE"
+    ],
+    "icono": "GraduationCap",
+    "voz": "Tu página tiene que responderlo, y además inscribirlos."
+   },
+   {
+    "tipo": "lista",
+    "fondo": "azul",
+    "texto": [
+     "TU ESCUELA",
+     "EN LÍNEA"
+    ],
+    "items": [
+     {
+      "icono": "BookOpen",
+      "texto": "Temario y certificación"
+     },
+     {
+      "icono": "Columns3",
+      "texto": "Paquetes lado a lado"
+     },
+     {
+      "icono": "MessageCircle",
+      "texto": "Inscripción por WhatsApp"
+     },
+     {
+      "icono": "Camera",
+      "texto": "Fotos de práctica real"
+     }
+    ],
+    "voz": "Cada curso con temario y certificación, paquetes comparados lado a lado, inscripción conectada a WhatsApp y fotos de práctica real."
+   },
+   {
+    "tipo": "foto",
+    "fondo": "negro",
+    "foto": "escuelas",
+    "texto": [
+     "PRÁCTICA",
+     "REAL"
+    ],
+    "voz": "Como la escuela de maquinaria pesada que hicimos en Tennessee."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "COTIZACIÓN",
+     "GRATIS"
+    ],
+    "voz": "DGP Global Group. Pide tu cotización gratis."
+   }
+  ]
+ },
+ {
+  "id": "07-talleres-mecanicos",
+  "titulo": "Páginas web para talleres mecánicos",
+  "publico": "Talleres mecánicos y servicio automotriz móvil",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "CUANDO EL",
+     "CARRO FALLA…"
+    ],
+    "icono": "TriangleAlert",
+    "parpadeo": true,
+    "voz": "Cuando el carro falla,"
+   },
+   {
+    "tipo": "busqueda",
+    "fondo": "blanco",
+    "consulta": "mecánico cerca de mí",
+    "texto": [
+     "LLAMAN AL QUE",
+     "DA CONFIANZA"
+    ],
+    "voz": "la gente busca mecánico cerca de mí, y llama al primero que le da confianza."
+   },
+   {
+    "tipo": "formulario",
+    "fondo": "azul",
+    "texto": [
+     "NADA DE",
+     "FORMULARIOS LARGOS"
+    ],
+    "voz": "Quien tiene el carro parado no quiere llenar formularios largos: quiere un botón de WhatsApp."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "negro",
+    "texto": [
+     "TU TALLER",
+     "EN LÍNEA"
+    ],
+    "sitio": {
+     "marca": "Auto Taller",
+     "titular": "Presupuesto antes de reparar",
+     "foto": "talleres",
+     "items": [
+      "Frenos y A/C",
+      "Diagnóstico",
+      "Ubicación y reseñas"
+     ]
+    },
+    "voz": "Tu página con frenos, aire acondicionado, diagnóstico, tu ubicación, tus reseñas y presupuesto antes de reparar."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "LISTA EN",
+     "24–48 H"
+    ],
+    "voz": "Lista en veinticuatro a cuarenta y ocho horas. DGP Global Group. Escríbenos."
+   }
+  ]
+ },
+ {
+  "id": "08-restaurantes",
+  "titulo": "Páginas web para restaurantes",
+  "publico": "Restaurantes, cafeterías y food trucks",
+  "escenas": [
+   {
+    "tipo": "foto",
+    "fondo": "negro",
+    "foto": "restaurantes",
+    "texto": [
+     "DECIDEN DÓNDE COMER",
+     "EN MENOS DE",
+     "1 MINUTO"
+    ],
+    "voz": "La gente decide dónde comer en el celular, en menos de un minuto."
+   },
+   {
+    "tipo": "gancho",
+    "fondo": "blanco",
+    "texto": [
+     "SIN MENÚ,",
+     "SE VAN"
+    ],
+    "icono": "UtensilsCrossed",
+    "voz": "Si no encuentra tu menú, se va a otro lado."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "azul",
+    "texto": [
+     "FOTOS QUE",
+     "DAN HAMBRE"
+    ],
+    "sitio": {
+     "marca": "Tu Restaurante",
+     "titular": "Menú del día, listo para pedir",
+     "foto": "restaurantes2",
+     "items": [
+      "Menú y precios",
+      "Pedir por WhatsApp",
+      "Cómo llegar · Horario"
+     ]
+    },
+    "voz": "Te hacemos una página con tu menú y precios, pedidos por WhatsApp en un toque, ubicación, horario y fotos que dan hambre."
+   },
+   {
+    "tipo": "numeros",
+    "fondo": "negro",
+    "items": [
+     {
+      "valor": 280,
+      "prefijo": "$",
+      "etiqueta": "desde, pago único"
+     },
+     {
+      "valor": 48,
+      "sufijo": "H",
+      "etiqueta": "lista y publicada"
+     }
+    ],
+    "voz": "En español e inglés, desde doscientos ochenta dólares y lista en veinticuatro a cuarenta y ocho horas."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "ESCRÍBENOS"
+    ],
+    "voz": "DGP Global Group. Escríbenos."
+   }
+  ]
+ },
+ {
+  "id": "09-salones-y-barberias",
+  "titulo": "Páginas web para salones y barberías",
+  "publico": "Salones de belleza, barberías, uñas, cejas y maquillaje",
+  "escenas": [
+   {
+    "tipo": "foto",
+    "fondo": "negro",
+    "foto": "salones",
+    "texto": [
+     "TE ELIGEN",
+     "POR LAS FOTOS"
+    ],
+    "voz": "Tus clientes eligen por las fotos y las reseñas. Muéstrales tu trabajo."
+   },
+   {
+    "tipo": "telefono",
+    "fondo": "blanco",
+    "texto": [
+     "TU TRABAJO",
+     "A LA VISTA"
+    ],
+    "sitio": {
+     "marca": "Studio",
+     "titular": "Cortes, color y uñas",
+     "foto": "salones2",
+     "items": [
+      "Galería",
+      "Servicios y precios",
+      "Agendar por WhatsApp"
+     ]
+    },
+    "voz": "Una página con galería de cortes, color y uñas, servicios con precio, tus mejores reseñas de Google,"
+   },
+   {
+    "tipo": "agenda",
+    "fondo": "azul",
+    "texto": [
+     "NO PIERDAS CITAS",
+     "MIENTRAS ATIENDES"
+    ],
+    "voz": "y un botón para agendar por WhatsApp, para que no pierdas citas mientras atiendes."
+   },
+   {
+    "tipo": "numeros",
+    "fondo": "negro",
+    "items": [
+     {
+      "valor": 48,
+      "sufijo": "H",
+      "etiqueta": "lista y publicada"
+     },
+     {
+      "valor": 280,
+      "prefijo": "$",
+      "etiqueta": "desde, pago único"
+     }
+    ],
+    "voz": "Lista en veinticuatro a cuarenta y ocho horas, desde doscientos ochenta dólares."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "LLENA TU",
+     "AGENDA"
+    ],
+    "voz": "DGP Global Group. Escríbenos y llena tu agenda."
+   }
+  ]
+ },
+ {
+  "id": "10-auditoria-gratis",
+  "titulo": "¿Ya tienes página? Te la revisamos gratis",
+  "publico": "Negocios que ya tienen página web pero no les trae clientes",
+  "escenas": [
+   {
+    "tipo": "gancho",
+    "fondo": "negro",
+    "texto": [
+     "¿TU WEB TE TRAE",
+     "CLIENTES?"
+    ],
+    "contador": {
+     "desde": 0,
+     "hasta": 0,
+     "sufijo": " VISITAS"
+    },
+    "voz": "¿Ya tienes página web, pero no te trae clientes?"
+   },
+   {
+    "tipo": "sello",
+    "fondo": "azul",
+    "texto": [
+     "TE LA REVISAMOS"
+    ],
+    "sello": "GRATIS",
+    "voz": "Te la revisamos gratis."
+   },
+   {
+    "tipo": "lista",
+    "fondo": "blanco",
+    "check": true,
+    "texto": [
+     "LO QUE",
+     "REVISAMOS"
+    ],
+    "items": [
+     {
+      "icono": "Gauge",
+      "texto": "Velocidad de carga"
+     },
+     {
+      "icono": "Smartphone",
+      "texto": "Versión en celular"
+     },
+     {
+      "icono": "Search",
+      "texto": "Cómo apareces en Google"
+     },
+     {
+      "icono": "MessageCircle",
+      "texto": "WhatsApp y formularios"
+     }
+    ],
+    "voz": "Analizamos qué tan rápido carga, cómo se ve en el celular, cómo apareces en Google, y si tu WhatsApp y tus formularios funcionan."
+   },
+   {
+    "tipo": "numeros",
+    "fondo": "negro",
+    "items": [
+     {
+      "valor": 24,
+      "sufijo": "H",
+      "etiqueta": "informe con mejoras concretas"
+     },
+     {
+      "valor": 0,
+      "prefijo": "$",
+      "etiqueta": "sin compromiso"
+     }
+    ],
+    "voz": "En menos de veinticuatro horas te enviamos un informe con mejoras concretas, explicadas sin tecnicismos. Sin compromiso."
+   },
+   {
+    "tipo": "cierre",
+    "fondo": "azul",
+    "texto": [
+     "AUDITORÍA",
+     "GRATIS"
+    ],
+    "voz": "Pide tu auditoría gratis en DGP Global Group."
+   }
+  ]
+ }
+]
