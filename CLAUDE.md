@@ -18,6 +18,9 @@ Este repositorio sirve solo para producir videos animados (motion graphics y ani
 - `.claude/skills/elevenlabs-*`: voz, música y efectos de sonido. Necesitan `ELEVENLABS_API_KEY`; no la escribas nunca en el repositorio.
 - Plugins del proyecto (en `.claude/settings.json`): `animation-skills` (11 estilos para Reels y videos explicativos) y `claude-video-vision` (ver los fotogramas del video y corregir errores visuales).
 
+## Guiones
+- Cada video empieza con un guion en `guiones/<nombre>.md`, copiado de `guiones/PLANTILLA.md`.
+
 ## Cómo trabajar
 - Antes de entregar un video, revisa sus fotogramas (con `claude-video-vision` o extrayendo cuadros con FFmpeg) y corrige lo que se vea mal.
 - Los videos renderizados quedan en `out/`, que no se sube a git.
